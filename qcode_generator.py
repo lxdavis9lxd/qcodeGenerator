@@ -32,7 +32,7 @@ Email: {email}"""
     # Create QR code instance
     qr = qrcode.QRCode(
         version=1,  # Controls the size of the QR code
-        error_correction=qrcode.constants.ERROR_CORRECT_L,
+        error_correction=qrcode.constants.ERROR_CORRECT_M,  # Medium error correction for durability
         box_size=10,
         border=4,
     )
@@ -96,6 +96,12 @@ def main():
             output_file=args.output_file
         )
         return 0
+    except PermissionError as e:
+        print(f"Error: Permission denied when writing to file: {e}", file=sys.stderr)
+        return 1
+    except FileNotFoundError as e:
+        print(f"Error: Invalid output path: {e}", file=sys.stderr)
+        return 1
     except Exception as e:
         print(f"Error generating QR code: {e}", file=sys.stderr)
         return 1
